@@ -1,24 +1,31 @@
-# Wonders Rally — Zero-Drift Steering Build
+# Wonders Rally — 3D Preview 2.0.0
 
-This build replaces the previous iPad steering code.
+A ground-up, dependency-free WebGL arcade time trial. This intentionally replaces the previous Canvas 2D game rather than adapting it. No external images, libraries, or services are required at runtime.
 
-## Critical steering changes
+## Play
 
-- Removed device-orientation/tilt steering completely.
-- Removed retained tilt values and stale keyboard steering values.
-- The car receives no steering input unless the wheel is actively dragged or a keyboard steering key is held.
-- The wheel now uses stable horizontal drag tracking instead of touch-angle calculations.
-- Added a steering dead zone and exact neutral lock.
-- Added stability control that cancels residual lateral velocity when the wheel is centered.
-- Added gentle road-center assistance while steering is neutral.
-- Added new versioned JavaScript and CSS filenames so iPad Safari cannot reuse the prior cached control code.
+Open `index.html` in a WebGL-capable browser, or serve this directory:
 
-## iPad controls
+```sh
+python3 -m http.server 8080
+```
 
-- Drag the steering wheel left or right.
-- Release the wheel to return it to exact center.
-- Hold ACCEL to drive.
-- Hold BRAKE to slow down and tighten turns.
-- Hold NITRO with ACCEL for a temporary speed boost.
+Open http://localhost:8080. The root is ready for static web hosting (including GitHub Pages).
 
-Use landscape orientation. Open `index.html` after replacing the complete previous folder.
+- **Mobile/tablet:** hold left or right to steer; release for neutral. Hold brake or boost independently. Auto throttle is enabled by default; disable it at the title screen to use a separate gas button. Landscape recommended.
+- **Keyboard:** Left/Right or A/D steer; Down/S brakes; Space/Shift boosts; Up/W accelerates when auto throttle is disabled. Escape pauses.
+- **Ridge Runner:** one fictional 2.4 km timed course through mountains beside a stylized Great Wall, with 12 relics, boost pads, hazards, local best, pause/resume and restart. Each relic deducts 0.65 seconds from your final time; hitting a hazard adds 0.75 seconds.
+- All scenery, road and vehicle geometry are generated in 3D, not composited over photographs. Road-relative steering is arcade-assisted, not a realistic vehicle simulation. Input is independent across touch pointers and resets on cancellation, blur and pause.
+
+## Scope
+
+This is a playable visual/handling foundation, not a photorealistic release. It uses original procedural low-poly assets. The other six Wonders, high-detail vehicle and landmark assets, physically based shadows and full effects, device performance tuning, PWA install/offline packaging and native platform versions are not implemented yet.
+
+## Checks
+
+```sh
+node --check rally3d.js
+node tests/smoke.cjs
+```
+
+The test drives the actual game state with a simulated DOM and WebGL API; it tests gameplay logic but cannot replace browser/device QA. Shader compilation and rendered 3D frames were also checked using a local GLES2 software renderer. Real Safari/iPad and Android touch/frame-rate tests remain required.

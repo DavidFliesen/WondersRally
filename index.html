@@ -1,124 +1,46 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
-  <meta name="theme-color" content="#05070a" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Wonders Rally: World Tour</title>
-  <link rel="stylesheet" href="style-zero-drift.css" />
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101b25"><title>Wonders Rally — Ridge Runner</title>
+<link rel="stylesheet" href="rally3d.css?v=2.0.0">
 </head>
 <body>
-  <main id="app" class="app">
-    <canvas id="game" width="1600" height="900" aria-label="Wonders Rally racing game"></canvas>
-
-    <section id="hud" class="hud hidden" aria-live="polite">
-      <div class="hud-top">
-        <div class="track-chip">
-          <span id="countryLabel">CHINA</span>
-          <strong id="trackName">Great Wall Run</strong>
-        </div>
-        <div class="race-data">
-          <div><span>TIME</span><strong id="timeReadout">00:00.000</strong></div>
-          <div><span>BEST</span><strong id="bestReadout">--:--.---</strong></div>
-          <div><span>RELICS</span><strong id="relicReadout">0 / 8</strong></div>
-        </div>
-      </div>
-
-      <div class="hud-bottom">
-        <div class="speed-cluster">
-          <div class="speed-number"><strong id="speedReadout">0</strong><span>KM/H</span></div>
-          <div class="meter"><i id="speedBar"></i></div>
-        </div>
-        <div id="statusText" class="status">Hold the wheel and race.</div>
-        <div class="nitro-cluster">
-          <span>NITRO</span>
-          <div class="meter nitro"><i id="nitroBar"></i></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="menu" class="screen show">
-      <div class="menu-shell">
-        <div class="brand-block">
-          <p class="eyebrow">CINEMATIC WORLD TOUR</p>
-          <h1>WONDERS<br><em>RALLY</em></h1>
-          <p class="tagline">A high-speed arcade journey through the New Seven Wonders of the World.</p>
-        </div>
-
-        <div class="menu-panel">
-          <div class="menu-heading">
-            <div>
-              <p class="eyebrow">SELECT A DESTINATION</p>
-              <h2 id="selectedTitle">Great Wall Run</h2>
-              <p id="selectedDescription">Thread the mountain ridges beside the Great Wall of China.</p>
-            </div>
-            <div class="menu-actions-small">
-              <button id="soundBtn" class="glass-btn" aria-label="Toggle sound">SOUND ON</button>
-              <button id="fullscreenBtn" class="glass-btn">FULL SCREEN</button>
-            </div>
-          </div>
-
-          <div id="trackGrid" class="track-grid" aria-label="Track selection"></div>
-
-          <div class="control-choice">
-            <div>
-              <strong>iPad controls</strong>
-              <span>Drag the wheel left or right. Releasing it returns steering to an exact neutral center.</span>
-            </div>
-            <div class="center-lock">ZERO-DRIFT CENTER LOCK</div>
-          </div>
-
-          <button id="startBtn" class="start-btn"><span>START RACE</span><b>›</b></button>
-        </div>
-      </div>
-    </section>
-
-    <section id="countdown" class="countdown" aria-hidden="true"><span>3</span></section>
-
-    <section id="finish" class="screen">
-      <div class="finish-card">
-        <p class="eyebrow">STAGE COMPLETE</p>
-        <h2 id="finishTitle">WONDER CONQUERED</h2>
-        <div class="finish-time" id="finishTime">00:00.000</div>
-        <div class="finish-stats">
-          <div><span>Relics</span><strong id="finishRelics">0 / 8</strong></div>
-          <div><span>Relic bonus</span><strong id="finishBonus">-0.000s</strong></div>
-          <div><span>Top speed</span><strong id="finishSpeed">0 km/h</strong></div>
-        </div>
-        <div class="finish-actions">
-          <button id="retryBtn" class="start-btn"><span>RACE AGAIN</span><b>↻</b></button>
-          <button id="nextBtn" class="glass-btn large">NEXT WONDER</button>
-          <button id="menuBtn" class="glass-btn large">DESTINATIONS</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="touchControls" class="touch-controls hidden" aria-label="Touch racing controls">
-      <div class="steering-wheel-wrap">
-        <div id="steeringWheel" class="steering-wheel" role="slider" aria-label="Steering wheel" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0">
-          <div id="wheelFace" class="wheel-face">
-            <div class="wheel-rim"></div>
-            <i class="wheel-spoke spoke-left"></i>
-            <i class="wheel-spoke spoke-right"></i>
-            <i class="wheel-spoke spoke-bottom"></i>
-            <div class="wheel-hub"><span>WR</span></div>
-            <div class="wheel-marker"></div>
-          </div>
-        </div>
-        <small id="steeringStatus">CENTERED</small>
-      </div>
-      <div class="pedals">
-        <button id="nitroBtn" class="nitro-btn" aria-label="Nitro boost"><span>NITRO</span><b>⚡</b></button>
-        <button id="brakeBtn" class="brake-btn" aria-label="Brake"><span>BRAKE</span></button>
-        <button id="gasBtn" class="gas-btn" aria-label="Accelerator"><span>ACCEL</span><b>▲</b></button>
-      </div>
-    </section>
-
-    <div class="rotate-notice"><strong>Rotate your iPad</strong><span>Wonders Rally is designed for landscape play.</span></div>
-  </main>
-
-  <script src="game-zero-drift.js"></script>
-</body>
-</html>
+<main id="app">
+<canvas id="world" aria-label="3D racing course"></canvas>
+<div class="vignette"></div>
+<div id="boostfx"></div>
+<section id="menu" class="screen">
+  <header class="brand"><div class="brand-icon">◈</div><div>WORLD <em>TOUR</em></div></header>
+  <div class="menu-body">
+    <div class="eyebrow"><span class="dot"></span> RIDGE RUNNER · CHINA</div>
+    <h1>WONDERS<br><em>RALLY</em></h1>
+    <p>Race a twisting mountain road alongside the Great Wall. Collect golden relics, hit boost pads and chase your best time.</p>
+    <div class="stage-facts"><div><small>DISTANCE</small><b>2.4 KM</b></div><div><small>MODE</small><b>TIME TRIAL</b></div><div><small>RELICS</small><b>12</b></div></div>
+    <button class="primary" id="start">START RACE <span>›</span></button>
+    <div class="options"><button id="sound" class="quiet" aria-pressed="true">SOUND ON</button><button id="assist" class="quiet" aria-pressed="true">AUTO THROTTLE ON</button><button id="full" class="quiet">FULLSCREEN</button></div>
+  </div>
+  <div class="menu-foot"><span>ARTEZIQ · 3D PREVIEW 2.0.0</span><span class="keys">← → STEER &nbsp; ↓ BRAKE &nbsp; SPACE BOOST</span></div>
+</section>
+<section id="hud" hidden>
+  <div class="hud-top">
+    <div class="race-title"><small>CHINA · TIME TRIAL</small><strong>RIDGE RUNNER</strong></div>
+    <div class="progress"><div><span id="distance">0%</span><span>FINISH</span></div><i><b id="progressBar"></b></i></div>
+    <div class="stats"><div><small>TIME</small><b id="time">00:00.00</b></div><div><small>BEST</small><b id="best">—</b></div><div class="gold"><small>◈ RELICS</small><b id="relics">0 / 12</b></div></div>
+    <button class="pause-icon" id="pause" aria-label="Pause race">Ⅱ</button>
+  </div>
+  <div id="toast" role="status"></div>
+  <div class="speedometer"><div class="speedline"><b id="speed">0</b><span>KM/H</span></div><div class="speedbar"><i id="speedBar"></i></div><small id="surface">TARMAC</small></div>
+  <div class="boostmeter"><div><strong>BOOST</strong><span id="charge">100%</span></div><i><b id="nitroBar"></b></i></div>
+  <div id="controls" aria-label="Driving controls">
+    <div class="steer"><button class="drive" data-input="left" aria-label="Steer left"><span>‹</span></button><button class="drive" data-input="right" aria-label="Steer right"><span>›</span></button></div>
+    <div class="pedals"><button class="drive brake" data-input="brake" aria-label="Brake"><span>!</span><small>BRAKE</small></button><button class="drive throttle" data-input="gas" aria-label="Accelerate"><span>▲</span><small>GAS</small></button><button class="drive nitro" data-input="boost" aria-label="Nitro boost"><span>»</span><small>BOOST</small></button></div>
+  </div>
+</section>
+<div id="countdown" hidden></div>
+<section id="paused" class="overlay" hidden><div class="dialog"><small>RIDGE RUNNER</small><h2>PAUSED</h2><button class="primary" id="resume">RESUME <span>›</span></button><button class="secondary" id="restart">RESTART STAGE</button><button class="secondary" id="quit">MAIN MENU</button></div></section>
+<section id="results" class="overlay" hidden><div class="dialog"><small id="resultTag">STAGE COMPLETE</small><h2>FINISH LINE</h2><div class="finish-time" id="resultTime">00:00.00</div><div class="result-stats"><div><small>RELICS</small><b id="resultRelics">0 / 12</b></div><div><small>TIME BONUS</small><b id="resultBonus">−0.0s</b></div><div><small>TOP SPEED</small><b id="resultSpeed">0 km/h</b></div></div><button class="primary" id="retry">RACE AGAIN <span>↻</span></button><button class="secondary" id="home">MAIN MENU</button></div></section>
+<section id="error" class="overlay" hidden><div class="dialog"><h2>3D UNAVAILABLE</h2><p id="errorText">This game requires WebGL. Try Safari or Chrome with hardware acceleration enabled.</p></div></section>
+</main>
+<script src="rally3d.js?v=2.0.0"></script>
+</body></html>

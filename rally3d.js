@@ -232,7 +232,8 @@ function update(dt){
  }}
  $("boostfx").classList.toggle("on",boosting);if(d>=LENGTH){d=LENGTH;hud();finish();return;}hud();
 }
-function resize(){let r=canvas.getBoundingClientRect(),dpi=Math.min(devicePixelRatio||1,1.5),scale=Math.min(dpi,1500/Math.max(1,r.width),950/Math.max(1,r.height));canvas.width=Math.max(1,Math.round(r.width*scale));canvas.height=Math.max(1,Math.round(r.height*scale));gl.viewport(0,0,canvas.width,canvas.height);}addEventListener("resize",resize);resize();
+let quality=1,slowFrames=0,fastFrames=0;
+function resize(){let r=canvas.getBoundingClientRect(),dpi=Math.min(devicePixelRatio||1,1.35),scale=Math.min(dpi,1400/Math.max(1,r.width),900/Math.max(1,r.height))*quality;canvas.width=Math.max(1,Math.round(r.width*scale));canvas.height=Math.max(1,Math.round(r.height*scale));gl.viewport(0,0,canvas.width,canvas.height);}addEventListener("resize",resize);resize();
 function render(dt){
  let menu=state==="menu", pd=menu?7:d,px=menu?1.1:offset;
  const p=frame(pd,px,.02),yaw=-Math.atan(slope(pd))-steer*.16;
@@ -243,12 +244,12 @@ function render(dt){
  let proj=perspective(fov,aspect,.13,650),vp=mm(proj,lookAt(cam,camTarget));
  gl.clearColor(.57,.72,.76,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.disable(gl.DEPTH_TEST);
  gl.useProgram(sky);gl.bindBuffer(gl.ARRAY_BUFFER,skyBuf);gl.enableVertexAttribArray(skyLoc);gl.vertexAttribPointer(skyLoc,2,gl.FLOAT,false,0,0);gl.uniform1f(skyAspect,aspect);gl.drawArrays(gl.TRIANGLES,0,3);
- gl.enable(gl.DEPTH_TEST);gl.useProgram(scene);gl.uniformMatrix4fv(uniforms.uVP,false,vp);gl.uniform3fv(uniforms.uEye,cam);gl.uniform1f(uniforms.uFog,.0000068);for(const m of worldMeshes)if(m.k*170<pd+660&&(m.k+1)*170>pd-90)draw(m);
+ gl.enable(gl.DEPTH_TEST);gl.useProgram(scene);gl.uniformMatrix4fv(uniforms.uVP,false,vp);gl.uniform3fv(uniforms.uEye,cam);let viewDistance=quality<.68?345:quality<.87?490:660;gl.uniform1f(uniforms.uFog,quality<.68?.000019:quality<.87?.000012:.0000068);for(const m of worldMeshes)if(m.k*170<pd+viewDistance&&(m.k+1)*170>pd-45)draw(m);
  for(let o of objects){if(o.used||o.d<pd-28||o.d>pd+390)continue;let p=frame(o.d,o.x,o.kind==="relic"?1.42+.14*Math.sin(clock*4+o.d):.07);draw(o.kind==="relic"?coinMesh:o.kind==="pad"?padMesh:hazardMesh,model(...p,o.kind==="relic"?clock*1.8:-Math.atan(slope(o.d))));}
  draw(shadowMesh,model(...frame(pd,px,.022),yaw));draw(carMesh,model(...p,yaw));
  if(state==="race"&&(boostTime>0||(controls.boost&&charge>0&&!controls.brake&&speed>7))){
  const co=Math.cos(yaw),si=Math.sin(yaw);
  for(const x of [-.76,.76]){let z=2.19;let pos=[p[0]+x*co+z*si,p[1]+.3,p[2]-x*si+z*co];draw(flameMesh,model(...pos,yaw,.86+.18*Math.sin(clock*31+x)));}}
 }
-let last=performance.now();function loop(now){let dt=clamp((now-last)/1000,0,.22);last=now;clock+=dt;try{if(state!=="error"){let left=dt;while(left>0){let step=Math.min(left,.025);update(step);left-=step;}audioTick();render(dt);}}catch(e){console.error(e);state="error";$("error").hidden=false;$("errorText").textContent="The game encountered an error: "+e.message;return;}requestAnimationFrame(loop);}requestAnimationFrame(loop);
+let last=performance.now();function loop(now){let raw=(now-last)/1000,dt=clamp(raw,0,.25);last=now;clock+=dt;if(raw>.045){slowFrames++;fastFrames=0;}else if(raw<.021){fastFrames++;slowFrames=Math.max(0,slowFrames-1);}else{slowFrames=Math.max(0,slowFrames-1);fastFrames=0;}if(slowFrames>=5&&quality>.48){quality=Math.max(.48,quality*.80);slowFrames=0;resize();}if(fastFrames>=240&&quality<1){quality=Math.min(1,quality*1.10);fastFrames=0;resize();}try{if(state!=="error"){let left=dt;while(left>0){let step=Math.min(left,.025);update(step);left-=step;}audioTick();render(dt);}}catch(e){console.error(e);state="error";$("error").hidden=false;$("errorText").textContent="The game encountered an error: "+e.message;return;}requestAnimationFrame(loop);}requestAnimationFrame(loop);
 })();

@@ -15,11 +15,11 @@ Open http://localhost:8080. The root is ready for static web hosting (including 
 - **Mobile/tablet:** hold left or right to steer; release for neutral. Hold brake or boost independently. Auto throttle is enabled by default; disable it at the title screen to use a separate gas button. Landscape recommended.
 - **Keyboard:** Left/Right or A/D steer; Down/S brakes; Space/Shift boosts; Up/W accelerates when auto throttle is disabled. Escape pauses.
 - **Ridge Runner:** one fictional 2.4 km timed course through mountains beside a stylized Great Wall, with 12 relics, boost pads, hazards, local best, pause/resume and restart. Each relic deducts 0.65 seconds from your final time; hitting a hazard adds 0.75 seconds.
-- All scenery, road and vehicle geometry are generated in 3D, not composited over photographs. Road-relative steering is arcade-assisted, not a realistic vehicle simulation. Input is independent across touch pointers and resets on cancellation, blur and pause.
+- All scenery, road and vehicle geometry are generated in 3D, not composited over photographs. Adaptive resolution and draw distance reduce load after sustained slow rendering. Road-relative steering is arcade-assisted, not a realistic vehicle simulation. Input is independent across touch pointers and resets on cancellation, blur and pause.
 
 ## Scope
 
-This is a playable visual/handling foundation, not a photorealistic release. It uses original procedural low-poly assets. The other six Wonders, high-detail vehicle and landmark assets, physically based shadows and full effects, device performance tuning, PWA install/offline packaging and native platform versions are not implemented yet.
+This is a playable visual/handling foundation, not a photorealistic release. It uses original procedural low-poly assets. The other six Wonders, high-detail vehicle and landmark assets, physically based shadows and full effects, device performance validation, PWA install/offline packaging and native platform versions are not implemented yet.
 
 ## Checks
 
